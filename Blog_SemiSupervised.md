@@ -66,6 +66,8 @@ Thay vì bỏ phí 91% dữ liệu không nhãn, Semi-Supervised Learning **tậ
 | Very Unhealthy | 5,191 | 14.2% |
 | Hazardous | 2,741 | 7.5% |
 
+_Xem biểu đồ phân bố lớp trong dashboard hoặc notebooks_
+
 ---
 
 ## 3. 🔬 Quy trình Thực hiện
@@ -140,7 +142,9 @@ Thay vì bỏ phí 91% dữ liệu không nhãn, Semi-Supervised Learning **tậ
 - **Mở rộng dữ liệu:** 15,851 → 349,667 mẫu (+334K pseudo-labels)
 - **Lớp "Good":** 0% → 13% F1 ✅
 
-![Self-Training Iterations](data/processed/self_training_dynamics.png)
+![Self-Training Dynamics](data/processed/self_training_dynamics.png)
+
+![Self-Training Confusion Matrix](data/processed/self_training_confusion_matrix.png)
 
 ---
 
@@ -171,7 +175,7 @@ Thay vì bỏ phí 91% dữ liệu không nhãn, Semi-Supervised Learning **tậ
 | 0.95 | 53.30% |
 | 0.99 | 52.23% |
 
-![Tau Comparison](data/processed/self_training_tau_comparison.png)
+![Tau Comparison](data/processed/tau_comparison.png)
 
 **Insight:** τ = 0.9 là tối ưu - đủ cao để tránh noise, đủ thấp để thêm được nhiều pseudo-labels.
 
@@ -192,7 +196,9 @@ $$Y^{(t+1)} = \alpha S Y^{(t)} + (1-\alpha) Y^{(0)}$$
 | Label Spreading | KNN | 40.77% |
 | **Label Spreading** | **KNN, α=0.1** | **40.98%** ✅ |
 
-![Label Propagation Results](data/processed/all_methods_comparison.png)
+![Label Spreading Alpha Comparison](data/processed/label_spreading_alpha.png)
+
+![Label Spreading Confusion Matrix](data/processed/label_spreading_confusion_matrix.png)
 
 **Tại sao kém hơn Self-Training?**
 1. **Cluster Assumption không thỏa mãn:** Time-series data không hình thành clusters rõ ràng
